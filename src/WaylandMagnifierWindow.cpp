@@ -6,7 +6,9 @@
 #include <QWheelEvent>
 #include <QMouseEvent>
 #include <QContextMenuEvent>
+#include <QCloseEvent>
 #include <QCursor>
+#include <QApplication>
 #include <QGuiApplication>
 #include <QScreen>
 #include <QClipboard>
@@ -66,6 +68,14 @@ WaylandMagnifierWindow::~WaylandMagnifierWindow()
 {
     m_captureTimer->stop();
     m_stream->stop();
+}
+
+void WaylandMagnifierWindow::closeEvent(QCloseEvent *event)
+{
+    m_captureTimer->stop();
+    m_stream->stop();
+    event->accept();
+    QApplication::quit();
 }
 
 bool WaylandMagnifierWindow::eventFilter(QObject *obj, QEvent *event)
