@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Wayland Magnifier
+Comment=Pixel magnifier with freeze capability for Wayland
+Exec=/opt/wayland-magnifier/run.sh
+Icon=wayland-magnifier
+Terminal=false
+Type=Application
+Categories=Graphics;Utility;
+Keywords=magnifier;zoom;pixel;color;picker;screen;capture;
